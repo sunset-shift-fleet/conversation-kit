@@ -40,9 +40,8 @@ public class CompletableFutureMiddleware implements Middleware {
     
     @Override
     public void dispatch(Store store, Object action, Middleware next) {
-        if (action instanceof Future) {
+        if (action instanceof Future f) {
             logger.log(Level.FINE, "middleware handling future action {0}", action.toString());
-            Future f = (Future) action;
             try {
                 Object a = f.get();
                 next.dispatch(store, a, next);

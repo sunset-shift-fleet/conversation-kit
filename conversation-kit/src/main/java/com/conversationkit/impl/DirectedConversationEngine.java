@@ -162,7 +162,7 @@ public class DirectedConversationEngine<S extends IConversationState, I extends 
                 if (conversationIntent.getAllRequiredSlotsFilled()) {
                     dispatch(new ConversationAction(ActionType.INTENT_UNDERSTANDING_SUCCEEDED, conversationIntent));
                     Optional<IConversationEdge> outboundEdge = findEdgeMatchingIntent(conversationIntent, currentNode);
-                    if (!outboundEdge.isPresent()) {
+                    if (outboundEdge.isEmpty()) {
                         dispatch(new ConversationAction(ActionType.EDGE_MATCH_FAILED));
 
                         result.ok = false;
