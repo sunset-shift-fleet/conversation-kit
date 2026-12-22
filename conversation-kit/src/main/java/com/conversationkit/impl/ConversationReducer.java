@@ -49,8 +49,7 @@ public class ConversationReducer implements Reducer {
     @Override
     public Map reduce(Action action, Map currentState) {
         Map<String, Object> nextState = new HashMap(currentState);
-        if (action instanceof ConversationAction) {
-            ConversationAction conversationAction = (ConversationAction) action;
+        if (action instanceof ConversationAction conversationAction) {
             switch (conversationAction.getActionType()) {
                 case MESSAGE_RECEIVED:
                     nextState.remove("intentId");
